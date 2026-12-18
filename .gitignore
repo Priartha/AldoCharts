@@ -1,0 +1,11 @@
+/recordings/
+/history/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite*
+*.zip
+.env
+.env.*
+*.pem
+*.key

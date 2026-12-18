@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aldo Charts</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script defer src="analysis.js"></script><script defer src="chart.js"></script><script defer src="flow.js"></script><script defer src="journal.js"></script><script defer src="pro.js"></script><script defer src="lab.js"></script><script defer src="workbench.js"></script><script defer src="app.js"></script>
+</head><body>
+
+<div id="bar">
+<button data-act="menu" id="profileMenu" title="Main menu" aria-label="Main menu"><b>A</b></button>
+<div class="symbol-group"><button id="symbol" data-act="symbols" title="Symbol search"></button></div>
+<button data-act="compare" data-i="plusCircle" title="Compare or add symbol"></button><i></i>
+<div id="intervals"></div><button data-act="interval" data-i="down" title="Time interval"></button><i></i>
+<button data-act="style" data-i="candle" title="Chart type"></button><i></i>
+<button data-act="indicators" data-i="indicator" title="Indicators, metrics and strategies"><span>Indicators</span></button><button data-act="presets" data-i="down" title="Indicator templates"></button><i></i>
+<button id="flowToggle" data-act="toggleFoot" data-i="tape" title="Volume footprint"><span>Footprint</span></button><button id="flowTools" hidden data-act="footSettings" data-i="down" title="Footprint settings"></button><button hidden id="historyBtn" data-act="flowHistory" title="Footprint history">History</button><button hidden id="goLive" class="primary" data-act="pastExit">Live</button><button id="orderButton" data-act="tape" title="Show depth and executed trades">Order flow</button><button data-act="alert" data-i="alarm" title="Create alert"><span>Alert</span></button>
+<button data-act="replay" data-i="replay" title="Bar Replay"><span>Replay</span></button><i></i>
+<button data-act="undo" data-i="undo" title="Undo drawing"></button><button data-act="redo" data-i="redo" title="Redo drawing"></button>
+<div class="grow"></div>
+<button data-act="layouts" data-i="square" title="Layout setup"></button><button data-act="saveNow" title="Save chart layout">Save</button><button data-act="layouts" data-i="down" title="Manage layouts"></button><i></i>
+<button data-act="quick" data-i="quick" title="Quick search"></button><button data-act="settings" data-i="settings" title="Chart settings"></button><button data-act="full" data-i="expand" title="Fullscreen mode"></button><button data-act="export" data-i="camera" title="Take a snapshot"></button>
+<button data-act="ideas" data-i="bulb" title="Symbol notes"></button><button data-act="paper" title="Paper trading">Trade</button><button data-act="publish" title="Export a chart locally">Publish</button>
+</div>
+<main>
+<div id="tools"></div>
+<section id="workspace"><div id="charts"></div>
+<div id="transport" hidden></div>
+<footer><div id="ranges"></div><i></i><button data-act="goto" data-i="calendar" title="Go to date"></button><div class="grow"></div><button id="priceClock" data-act="priceClock" title="Price and candle countdown"></button><button data-act="deep" id="depth" title="Load more historical bars"></button><button data-act="zone" id="clock"></button><i></i><button data-act="log" title="Logarithmic price scale">Log</button><button data-act="auto" title="Reset price scale">Auto</button></footer><div id="dock"><button data-act="screener">Screener</button><button data-act="optionChain">Options</button><button data-act="rateCurve">Yield Curves</button><button id="scriptDock">Script Editor</button><button data-act="test">Strategy Tester</button><button data-act="paper">Trading Panel</button><div class="grow"></div><button data-act="archiveWorkspace" title="Transfer layout" data-i="layers"></button></div>
+</section>
+<aside><div id="split"></div><div id="watchPanel"><div id="listhead"><button data-act="watch" id="watch"></button><div class="grow"></div><button data-act="add" data-i="plus" title="Add symbol"></button><button data-act="enlarge" data-i="expand" title="Expand watchlist"></button><button data-act="watch" data-i="dots" title="Manage watchlists"></button></div>
+<div class="columns"><button data-act="sortSymbol">Symbol</button><button data-act="sortPrice">Last</button><button data-act="sortDiff">Chg</button><button data-act="sortChange">Chg%</button></div>
+<div id="list"></div></div><div id="detailsplit"></div><div id="details"></div><div id="sidePanel" hidden></div></aside>
+<nav id="rail" aria-label="Workspace panels">
+<button data-act="sidebar" data-i="list" title="Watchlist and details"></button>
+<button data-act="alerts" data-i="clock" title="Alerts"><small id="badge"></small></button>
+<button data-act="tree" data-i="layers" title="Object tree and data window"></button>
+<div class="grow"></div>
+<button data-act="technical" data-i="star" title="Technical summary"></button>
+<button data-act="screener" data-i="gauge" title="Screeners"></button>
+<button data-act="test" data-i="test" title="Strategy Tester"></button>
+<button data-act="tape" data-i="tape" title="Order flow · order book and time &amp; sales"></button>
+<button data-act="goto" data-i="calendar" title="Go to date"></button>
+<button data-act="feed" data-i="signal" title="Market data"></button>
+<button data-act="history" data-i="bell" title="Alert log"></button>
+<button data-act="ideas" data-i="chat" title="Symbol notes"></button>
+<button data-act="quick" data-i="apps" title="More tools"></button><i></i>
+<button data-act="help" data-i="help" title="Help and shortcuts"></button>
+</nav></main>
+<div id="popup" hidden></div>
+<dialog><div id="modal"></div></dialog><div id="toast" role="status"></div><input id="import" type="file" accept=".csv" hidden>
+</body></html>

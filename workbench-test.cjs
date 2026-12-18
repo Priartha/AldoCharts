@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const src=['flow.js','workbench.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n');
+const {optionRisk,expiryPayoff,studyPoints,rangeBins,regressionBand,recoveryBuckets,alignFootprints,groupPrints,zoomSelection,undoZoom}=new Function('active','pick','queue','afterRange','save',src+
+ ';return {optionRisk,expiryPayoff,studyPoints,rangeBins,regressionBand,recoveryBuckets,alignFootprints,groupPrints,zoomSelection,undoZoom}')(
+ globalThis.p={cfg:{count:40,style:'Candles'},offset:8,space:.1,shift:0,zoom:2,geom:{closest:Math.floor,rows:Array(100)}},...Array(4).fill(()=>{}));
+const c={side:'C',qty:1,sign:1,strike:100,premium:5},s={...c,strike:110,sign:-1,premium:2},put={...c,side:'P'};
+assert.deepEqual(optionRisk([c,s]),{min:-3,max:7,debit:3,roots:[103]});
+assert.deepEqual(optionRisk([put]),{min:-5,max:95,debit:5,roots:[95]});
+assert.deepEqual(optionRisk([c,put]).roots,[90,110]);
+assert.equal(optionRisk([s]).min,-Infinity);
+assert.equal(expiryPayoff([c,s],120),7);
+const start=1800000000;
+const candles=Array.from({length:10},(_,i)=>[start+i*60,100+i,102+i,99+i,101+i,5]);
+const points=studyPoints(candles,start+60,start+180);
+assert.deepEqual(regressionBand(points),{first:102,last:104,deviation:0});
+assert.ok(Math.abs(points[2].vwap-102-2/3)<1e-7);
+assert.ok(Math.abs(rangeBins(points).total-15)<1e-7);
+const bucket=recoveryBuckets(candles,300);
+assert.deepEqual(bucket.price[0],[start,100,106,99,105,25]);
+assert.equal(recoveryBuckets(candles.slice(1),300).levels.length,1);
+assert.equal(recoveryBuckets(candles,60).levels.length,0);
+assert.deepEqual(recoveryBuckets(candles,15),{price:[],levels:[]});
+const trades=[[start*1000,101,2,true,'R1'],[start*1000+15000,102,1,false,'R0']];
+const aligned=alignFootprints(groupPrints(trades,300),bucket.levels,bucket.price,300,true,start+1000);
+assert.equal(aligned[0].partial,true);assert.equal(aligned[0].recovered,2);
+assert.equal(aligned[0].total,3);assert.equal(aligned[0].c,105);
+assert.equal(aligned[1].estimate,1);
+const flow=studyPoints(aligned,start,Infinity);
+assert.equal(rangeBins(flow).total,3);
+assert.equal(flow.at(-1).vwap,304/3);
+assert.equal(groupPrints(trades,15).length,2);
+assert.equal(alignFootprints([],[],candles,15).length,0);
+zoomSelection(p,{x:75},{x:55});assert.equal(p.cfg.count,21);assert.equal(p.offset,24);
+undoZoom();assert.equal(p.cfg.count,40);assert.equal(p.offset,8);assert.equal(p.zoom,2);
+console.log('Passed options payoff, range studies, recovery across intervals and zoom restoration.');
